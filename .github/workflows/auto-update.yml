@@ -1,0 +1,56 @@
+name: Auto Update — BoardRankBD By Ashraf's Knowledge !!!
+
+on:
+  schedule:
+    # Runs automatically every 6 hours (UTC) to check bteb.gov.bd for new public result PDFs
+    - cron: "0 */6 * * *"
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "inbox/**"
+      - "scripts/**"
+      - "requirements.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check bteb.gov.bd for new public result PDFs
+        continue-on-error: true
+        run: python scripts/check_bteb.py
+
+      - name: Parse inbox PDF/CSV/JSON and rebuild rankings + manifest
+        run: python scripts/parse_results.py
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ state/ inbox/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): auto-update rankings & manifest — Ashraf's Knowledge !!! [skip ci]"
+            git push
+          fi

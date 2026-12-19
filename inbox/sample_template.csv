@@ -1,0 +1,3 @@
+roll,reg_no,name,father_name,mother_name,institute,eiin,district,board,exam,year,group,gpa,total_marks,status,referred_subjects,semester,regulation
+100201,2114500101,Sample Student,Sample Father,Sample Mother,Sample Govt High School,104523,Chattogram,Chattogram,SSC,2026,Science,5.00,1215,Passed,,,
+612345,1502112233,Sample Diploma Student,Father Name,Mother Name,Sample Polytechnic Institute,50101,Dhaka,BTEB,Diploma in Engineering,2026,Computer Science & Technology,0.00,,Referred,"26641(T), 25921(P)",4th Semester,2022
