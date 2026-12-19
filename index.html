@@ -400,7 +400,15 @@
       blurSensitive: false,
       pageSize: 40,
       visibleCount: 40,
-      favorites: JSON.parse(localStorage.getItem('boardrankbd_favs') || '[]'),
+      favorites: (() => {
+        try {
+          const saved = JSON.parse(localStorage.getItem('boardrankbd_favs') || '[]');
+          return Array.isArray(saved) ? saved : [];
+        } catch (_) {
+          localStorage.removeItem('boardrankbd_favs');
+          return [];
+        }
+      })(),
       currentModalRecord: null,
       isCustomUpload: false,
     };

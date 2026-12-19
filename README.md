@@ -54,8 +54,7 @@ An automated, GitHub Pages-ready unofficial result ranking & Omni-Search portal 
    - Select **Read and write permissions** → **Save**.
 
 3. **Turn On GitHub Pages:**
-   - **Settings → Pages → Source:** *Deploy from a branch*
-   - Branch: **`main`**, Folder: **`/ (root)`** → **Save**.
+   - **Settings → Pages → Source:** *GitHub Actions*
    - Live URL: `https://ashraf3565.github.io/<YOUR-REPO-NAME>/`
 
 4. **Trigger First Auto-Update:**
