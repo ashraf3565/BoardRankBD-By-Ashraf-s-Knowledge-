@@ -364,10 +364,16 @@ def parse_pdf_file(path, meta):
 
 
 def compute_ranks_and_summary(records, mode):
-    # Deduplicate by roll + semester + year
+    # Deduplicate by roll + board + exam + semester + year
     dedup = {}
     for r in records:
-        key = (r["roll"], r.get("board", ""), r.get("year", ""), r.get("semester", ""))
+        key = (
+            r["roll"],
+            r.get("board", ""),
+            r.get("exam", ""),
+            r.get("year", ""),
+            r.get("semester", ""),
+        )
         existing = dedup.get(key)
         if existing is None or (len(r.get("name", "")) > len(existing.get("name", ""))):
             dedup[key] = r
@@ -403,33 +409,44 @@ def compute_ranks_and_summary(records, mode):
 
 
 def write_dataset(records, meta, slug):
-    records, summary = compute_ranks_and_summary(records, meta["mode"])
-    target_dir = BTEB_DIR if meta["mode"] == "bteb" else BOARDS_DIR
-    os.makedirs(target_dir, exist_ok=True)
-    out_path = os.path.join(target_dir, f"{slug}.json")
-    rel_path = os.path.relpath(out_path, ROOT_DIR).replace("\\", "/")
+    mode = meta["mode"]
+    groups = [(meta["board"], records)]
 
-    payload = {
-        "meta": {
-            "brand": BRAND_NAME,
-            "poweredBy": POWERED_BY,
-            "id": slug,
-            "title": meta.get("title") or slug.replace("-", " ").title(),
-            "mode": meta["mode"],
-            "board": meta["board"],
-            "exam": meta["exam"],
-            "year": meta["year"],
-            "semester": meta.get("semester", ""),
-            "regulation": meta.get("regulation", ""),
-            "isDemo": bool(meta.get("isDemo", False)),
-            "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "summary": summary,
-        },
-        "records": records,
-    }
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"[OK] Wrote {rel_path} ({summary['total']} records, pass rate {summary['passRate']}%)")
+    if mode != "bteb":
+        by_board = defaultdict(list)
+        for record in records:
+            by_board[normalize_board(record.get("board") or meta["board"])].append(record)
+        groups = sorted(by_board.items(), key=lambda item: item[0].lower())
+
+    for board_name, board_records in groups:
+        board_records, summary = compute_ranks_and_summary(board_records, mode)
+        target_dir = BTEB_DIR if mode == "bteb" else BOARDS_DIR
+        os.makedirs(target_dir, exist_ok=True)
+        shard_slug = slugify(f"{slug}-{normalize_board(board_name).lower()}") if mode != "bteb" else slug
+        out_path = os.path.join(target_dir, f"{shard_slug}.json")
+        rel_path = os.path.relpath(out_path, ROOT_DIR).replace("\\", "/")
+
+        payload = {
+            "meta": {
+                "brand": BRAND_NAME,
+                "poweredBy": POWERED_BY,
+                "id": shard_slug,
+                "title": meta.get("title") or slug.replace("-", " ").title(),
+                "mode": mode,
+                "board": board_name,
+                "exam": meta["exam"],
+                "year": meta["year"],
+                "semester": meta.get("semester", ""),
+                "regulation": meta.get("regulation", ""),
+                "isDemo": bool(meta.get("isDemo", False)),
+                "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "summary": summary,
+            },
+            "records": board_records,
+        }
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+        print(f"[OK] Wrote {rel_path} ({summary['total']} records, pass rate {summary['passRate']}%)")
 
 
 def rebuild_manifest():

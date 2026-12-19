@@ -11,6 +11,8 @@ on:
     paths:
       - "inbox/**"
       - "scripts/**"
+      - "tests/**"
+      - "config/**"
       - "requirements.txt"
   workflow_dispatch:
 
@@ -36,8 +38,16 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
+      - name: Validate Python syntax
+        run: python -m compileall -q scripts tests
+
+      - name: Run pipeline tests
+        run: python -m unittest discover -s tests -v
+
       - name: Check bteb.gov.bd for new public result PDFs
         continue-on-error: true
+        env:
+          BOARD_FEED_URLS: ${{ vars.BOARD_FEED_URLS }}
         run: python scripts/check_bteb.py
 
       - name: Parse inbox PDF/CSV/JSON and rebuild rankings + manifest

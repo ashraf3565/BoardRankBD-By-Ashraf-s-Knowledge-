@@ -418,6 +418,7 @@
       loadedRecords: [],
       filteredRecords: [],
       mode: 'all',
+      activeExam: localStorage.getItem('boardrankbd_selected_exam') || 'ALL',
       blurSensitive: false,
       pageSize: 40,
       visibleCount: 40,
@@ -472,6 +473,7 @@
           (r.referredSubjects || []).join(' ')
         ].join(' '));
       });
+      window.allRecords = records;
       return records;
     }
 
@@ -479,7 +481,7 @@
     async function loadRepoData() {
       state.isCustomUpload = false;
       try {
-        const res = await fetch('./data/manifest.json?t=' + Date.now());
+        const res = await fetch('./data/manifest.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('manifest unavailable');
         const manifest = await res.json();
         state.datasets = manifest.datasets || [];
@@ -515,7 +517,7 @@
       let hasReal = false;
       for (const ds of targets) {
         try {
-          const res = await fetch('./' + ds.file + '?t=' + Date.now());
+          const res = await fetch('./' + ds.file + '?t=' + Date.now(), { cache: 'no-store' });
           if (!res.ok) continue;
           const json = await res.json();
           const mode = (json.meta && json.meta.mode) || ds.mode || 'general';
@@ -585,6 +587,18 @@
 
       let out = state.loadedRecords.filter(r => {
         if (state.mode !== 'all' && r.mode !== state.mode) return false;
+        if (state.activeExam && state.activeExam !== 'ALL') {
+          const examText = norm([r.exam, r.board, r.semester, r.year].join(' '));
+          if (state.activeExam === 'DIPLOMA') {
+            if (r.mode !== 'bteb' && !examText.includes('bteb') && !examText.includes('diploma')) return false;
+          } else {
+            const [kind, shortYear] = state.activeExam.split('-');
+            const kindMatch = kind === 'SSC'
+              ? (examText.includes('ssc') || examText.includes('secondary'))
+              : (examText.includes('hsc') || examText.includes('higher secondary') || examText.includes('alim'));
+            if (!kindMatch || !examText.includes('20' + shortYear)) return false;
+          }
+        }
         if (fBoard && r.board !== fBoard) return false;
         if (fExam && r.exam !== fExam) return false;
         if (fGroup && r.group !== fGroup) return false;
@@ -961,6 +975,16 @@
       $('omniSearchInput').value = '';
       ['filterBoard','filterExam','filterGroup','filterStatus','filterFather','filterMother','filterInstitute'].forEach(id => $(id).value = '');
       $('sortSelect').value = 'rank';
+      state.activeExam = 'ALL';
+      localStorage.setItem('boardrankbd_selected_exam', 'ALL');
+      document.querySelectorAll('.exam-pill').forEach(btn => {
+        const active = btn.dataset.exam === 'ALL';
+        btn.className = active
+          ? 'exam-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm whitespace-nowrap'
+          : 'exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap';
+      });
+      const hint = $('activeExamHint');
+      if (hint) hint.textContent = 'Active: All Exams';
       applyFilters();
     });
     $('loadMoreBtn').addEventListener('click', () => { state.visibleCount += state.pageSize; renderTable(); });
@@ -1077,12 +1101,21 @@
   const EXAM_STORAGE_KEY = 'boardrankbd_selected_exam';
   const bnDigits = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
   let selectedExam = localStorage.getItem(EXAM_STORAGE_KEY) || 'ALL';
+  if (!['ALL','SSC-26','SSC-25','SSC-24','SSC-23','HSC-26','HSC-25','HSC-24','DIPLOMA'].includes(selectedExam)) selectedExam = 'ALL';
+  state.activeExam = selectedExam;
   let activeSuggestionIdx = -1;
   let currentSuggestions = [];
   let debounceTimer = null;
 
   function norm(v) {
-    return String(v || '').replace(/[০-৯]/g, d => bnDigits[d]).toLowerCase().trim();
+    return String(v || '')
+      .replace(/[০-৯]/g, d => bnDigits[d])
+      .replace(/[‐‑‒–—]/g, '-')
+      .replace(/[.,\-_/]+/g, ' ')
+      .replace(/\b(md|mohammad|mohammed|mohamad|muhammad)\.?/g, 'md')
+      .replace(/\s+/g, ' ')
+      .toLowerCase()
+      .trim();
   }
 
   function recordMatchesExam(r, exam) {
@@ -1112,17 +1145,24 @@
   }
 
   function getPool() {
-    const all = Array.isArray(window.allRecords) ? window.allRecords : (typeof allRecords !== 'undefined' ? allRecords : []);
-    return Array.isArray(all) ? all : [];
+    return Array.isArray(state.loadedRecords) ? state.loadedRecords : [];
   }
 
   function scoreItem(r, q) {
-    const roll = norm(r.roll), reg = norm(r.reg || r.regNo), name = norm(r.name), inst = norm(r.institute || r.board);
+    const roll = norm(r.roll);
+    const reg = norm(r.regNo || r.reg);
+    const name = norm(r.name);
+    const father = norm(r.fatherName);
+    const mother = norm(r.motherName);
+    const board = norm(r.board);
+    const inst = norm(r.institute);
+    const eiin = norm(r.eiin);
+    const fields = [roll, reg, name, father, mother, board, inst, eiin];
     if (roll === q) return 100;
     if (roll.startsWith(q)) return 85;
     if (reg.startsWith(q)) return 75;
     if (name.startsWith(q)) return 65;
-    if (name.includes(q) || inst.includes(q) || roll.includes(q) || reg.includes(q)) return 40;
+    if (fields.some(v => v.includes(q))) return 40;
     return 0;
   }
 
@@ -1151,7 +1191,14 @@
       box.innerHTML = `<div class="p-3 text-xs text-slate-500 dark:text-slate-400">${selectedExam}-এ কোনো ম্যাচ পাওয়া যায়নি। ${switchBtn}</div>`;
       box.classList.remove('hidden');
       const sb = document.getElementById('switchExamSuggestionBtn');
-      if (sb) sb.onclick = () => { selectedExam = 'ALL'; localStorage.setItem(EXAM_STORAGE_KEY, 'ALL'); syncExamPills(); renderSuggestions(); };
+      if (sb) sb.onclick = () => {
+        selectedExam = 'ALL';
+        state.activeExam = 'ALL';
+        localStorage.setItem(EXAM_STORAGE_KEY, 'ALL');
+        syncExamPills();
+        applyFilters();
+        renderSuggestions();
+      };
       return;
     }
 
@@ -1182,15 +1229,19 @@
   document.querySelectorAll('.exam-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       selectedExam = btn.dataset.exam;
+      state.activeExam = selectedExam;
       localStorage.setItem(EXAM_STORAGE_KEY, selectedExam);
       syncExamPills();
       const input = document.getElementById('omniSearchInput');
       const filterExam = document.getElementById('filterExam');
       if (filterExam) {
-        if (selectedExam === 'DIPLOMA') filterExam.value = 'Diploma in Engineering';
+        if (selectedExam === 'ALL') filterExam.value = '';
+        else if (selectedExam === 'DIPLOMA') filterExam.value = 'Diploma in Engineering';
         else if (selectedExam.startsWith('SSC')) filterExam.value = 'SSC';
         else if (selectedExam.startsWith('HSC')) filterExam.value = 'HSC';
         filterExam.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        applyFilters();
       }
       if (input && input.value.trim()) renderSuggestions();
     });
@@ -1204,7 +1255,14 @@
     });
     searchInput.addEventListener('keydown', e => {
       const box = document.getElementById('realtimeSuggestions');
-      if (!box || box.classList.contains('hidden') || !currentSuggestions.length) return;
+      if (!box) return;
+      if (e.key === 'Escape') {
+        box.classList.add('hidden');
+        activeSuggestionIdx = -1;
+        e.preventDefault();
+        return;
+      }
+      if (box.classList.contains('hidden') || !currentSuggestions.length) return;
       const rows = box.querySelectorAll('.suggestion-row');
       if (e.key === 'ArrowDown') {
         e.preventDefault();
