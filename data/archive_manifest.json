@@ -1,0 +1,1264 @@
+{
+  "generatedAt": "2026-12-20T13:10:09Z",
+  "totalDocuments": 56,
+  "totalBytes": 172415365,
+  "coverageMatrix": [
+    {
+      "board": "Dhaka",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": true
+        },
+        "2018": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": true
+        },
+        "2020": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": true
+        },
+        "2024": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": true
+        },
+        "2025": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": true
+        }
+      }
+    },
+    {
+      "board": "Rajshahi",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2024": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2025": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        }
+      }
+    },
+    {
+      "board": "Chattogram",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2024": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2025": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        }
+      }
+    },
+    {
+      "board": "Barishal",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2024": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2025": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        }
+      }
+    },
+    {
+      "board": "Cumilla",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2024": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2025": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": true
+        }
+      }
+    },
+    {
+      "board": "Jashore",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2024": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2025": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        }
+      }
+    },
+    {
+      "board": "Sylhet",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2024": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": true
+        },
+        "2025": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": true
+        }
+      }
+    },
+    {
+      "board": "Dinajpur",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": true
+        },
+        "2022": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2024": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2025": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        }
+      }
+    },
+    {
+      "board": "Mymensingh",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": true
+        },
+        "2024": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": true
+        },
+        "2025": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": true
+        }
+      }
+    },
+    {
+      "board": "Madrasah",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": true
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": true
+        },
+        "2021": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2024": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2025": {
+          "result_statistics": true,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        }
+      }
+    },
+    {
+      "board": "Technical",
+      "years": {
+        "2015": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2016": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2017": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2018": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2019": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2020": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2021": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2022": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2023": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2024": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2025": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        },
+        "2026": {
+          "result_statistics": false,
+          "rescrutiny_changed_results": false
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "banbeis-education-statistics-2020-pocketbook-f3a0c3ccf1",
+      "title": "BANBEIS Education Statistics 2020 PocketBook",
+      "category": "historical_statistics",
+      "board": "BANBEIS",
+      "exam": "Education statistics",
+      "year": 2020,
+      "bytes": 5103046,
+      "sha256": "f3a0c3ccf173a0fe46ada750699c4f90c2325743ebd3c9355fea880ef140ce34",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-banbeis/2024/12/1d60181fb91348bba69e561ba5167aa1.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "banbeis-education-statistics-2021-f903ee0c0e",
+      "title": "BANBEIS Education Statistics 2021",
+      "category": "historical_statistics",
+      "board": "BANBEIS",
+      "exam": "Education statistics",
+      "year": 2021,
+      "bytes": 2452074,
+      "sha256": "f903ee0c0e5c26a43f700019a279da49753dfe7cd404d7c8e567b951346428de",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-banbeis/2024/12/f0a9d1180af448929ad8cd514936594e.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "banbeis-education-statistics-2021-pocketbook-1818ee3cc7",
+      "title": "BANBEIS Education Statistics 2021 PocketBook",
+      "category": "historical_statistics",
+      "board": "BANBEIS",
+      "exam": "Education statistics",
+      "year": 2021,
+      "bytes": 4078554,
+      "sha256": "1818ee3cc770cb9f04b2014bb97096068076ddc146e4d11d7c518e769fcf1c27",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-banbeis/2024/12/7681e2af2b314fc896197cfb36d5969d.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "banbeis-education-statistics-2022-23b8c87f9a",
+      "title": "BANBEIS Education Statistics 2022",
+      "category": "historical_statistics",
+      "board": "BANBEIS",
+      "exam": "Education statistics",
+      "year": 2022,
+      "bytes": 6585339,
+      "sha256": "23b8c87f9a3cbcb287a2d205cba8a63f3e40d55f338b57ab1a073a48e331b755",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-banbeis/2024/12/80d40cd4055d4d3ab843f2d4d3ad9aab.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "banbeis-education-statistics-2023-89b409c5c3",
+      "title": "BANBEIS Education Statistics 2023",
+      "category": "historical_statistics",
+      "board": "BANBEIS",
+      "exam": "Education statistics",
+      "year": 2023,
+      "bytes": 7466370,
+      "sha256": "89b409c5c37058c8c6087892c938a3427e912df4f2a61d8e88222d16957fd778",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-shed/2024/12/b8890dc60f074acbb0cdef0dd00984a1.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "banbeis-education-statistics-2025-incl-1990-2025-14deea1e63",
+      "title": "BANBEIS Education Statistics 2025 incl 1990-2025",
+      "category": "historical_statistics",
+      "board": "BANBEIS",
+      "exam": "Education statistics",
+      "year": 2025,
+      "bytes": 18873871,
+      "sha256": "14deea1e6379de7e6e9141f8bb8f2f4b713a772905cfdd1d99579ad7911010f8",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-banbeis/2026/8/3ad8a7f7-d233-4753-b8cc-7a6f69f4e80e.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "bbs-statistical-pocketbook-2019-b41dc57535",
+      "title": "BBS Statistical Pocketbook 2019",
+      "category": "historical_statistics",
+      "board": "BBS",
+      "exam": "Statistical publication",
+      "year": 2019,
+      "bytes": 3241549,
+      "sha256": "b41dc57535bf530e2e5885f5bc012357f1ad241ce140f9b24552299f2ff92218",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/ec06ef44d784437ea3ef46725ae966a0.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "bbs-statistical-yearbook-bangladesh-2022-86a482378f",
+      "title": "BBS Statistical Yearbook Bangladesh 2022",
+      "category": "historical_statistics",
+      "board": "BBS",
+      "exam": "Statistical publication",
+      "year": 2022,
+      "bytes": 6444617,
+      "sha256": "86a482378f348c8ab6dc33389a6a8955c557557be17c18831a22dc2ebdde5683",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/7af01e2a9f124ccabc7713e3696edf66.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "bbs-statistical-yearbook-bangladesh-2023-02332acb29",
+      "title": "BBS Statistical Yearbook Bangladesh 2023",
+      "category": "historical_statistics",
+      "board": "BBS",
+      "exam": "Statistical publication",
+      "year": 2023,
+      "bytes": 12789449,
+      "sha256": "02332acb2904785eb71eef024182fa46578787c2218bdba8ce7d9bbd3ac8a347",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2024/12/15f867ac54ee46449e9541509c8ccd9e.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "bbs-statistical-yearbook-bangladesh-2025-13dda1db5c",
+      "title": "BBS Statistical Yearbook Bangladesh 2025",
+      "category": "historical_statistics",
+      "board": "BBS",
+      "exam": "Statistical publication",
+      "year": 2025,
+      "bytes": 6694574,
+      "sha256": "13dda1db5c8d547d5a8e9baa89e19005432ca3b3fd95edfc7d9a286670a70ec9",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs/2026/5/28b3bbba-9e5c-47b9-8ec5-ebab10e19655.pdf",
+      "contentNote": "BANBEIS or BBS historical statistical publication; aggregate reference material, not student-level records."
+    },
+    {
+      "id": "barishal-ssc-2020-result-statistics-40b0f6a377",
+      "title": "Barishal SSC 2020 Result Statistics",
+      "category": "result_statistics",
+      "board": "Barishal",
+      "exam": "SSC",
+      "year": 2020,
+      "bytes": 1586946,
+      "sha256": "40b0f6a377188159c8be1c6bc30f32fd6c05f10b19bdde6674f032c984d3efcc",
+      "sourceUrl": "https://www.barisalboard.gov.bd/webroot/newscorner/admin-7595277018094.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "barishal-ssc-2024-result-statistics-15a6401f16",
+      "title": "Barishal SSC 2024 Result Statistics",
+      "category": "result_statistics",
+      "board": "Barishal",
+      "exam": "SSC",
+      "year": 2024,
+      "bytes": 2235285,
+      "sha256": "15a6401f16625dea51185e7c20bf12d3e6110cff46c2f2977f9f5d7eb9be9b23",
+      "sourceUrl": "https://www.barisalboard.gov.bd/webroot/newscorner/admin2-3529911035399.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "barishal-ssc-2025-result-statistics-9b69ba479a",
+      "title": "Barishal SSC 2025 Result Statistics",
+      "category": "result_statistics",
+      "board": "Barishal",
+      "exam": "SSC",
+      "year": 2025,
+      "bytes": 1112779,
+      "sha256": "9b69ba479ad0f3ea767b5ec91c62aeeffdc1fbf13324399e25bc1333fa5a9acd",
+      "sourceUrl": "https://www.barisalboard.gov.bd/webroot/newscorner/admin2-2338416421495.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "cumilla-ssc-2022-result-statistics-616e8a2364",
+      "title": "Cumilla SSC 2022 Result Statistics",
+      "category": "result_statistics",
+      "board": "Cumilla",
+      "exam": "SSC",
+      "year": 2022,
+      "bytes": 246387,
+      "sha256": "616e8a2364f708cf388f689b29b0518f88001caf07ef928a34d3b63812f1271c",
+      "sourceUrl": "https://web.comillaboard.gov.bd/asset/uploads/notice/1669626650_StatisticsSSC22.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "dhaka-ssc-2016-result-statistics-aac69b758b",
+      "title": "Dhaka SSC 2016 Result Statistics",
+      "category": "result_statistics",
+      "board": "Dhaka",
+      "exam": "SSC",
+      "year": 2016,
+      "bytes": 2694045,
+      "sha256": "aac69b758bedd92c839a6908c75569f7d62a2b36f0f9515c2d0591aaeadd12d1",
+      "sourceUrl": "https://www.dhakaeducationboard.gov.bd/data/20160512101858248216.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "dhaka-ssc-2018-result-statistics-6d6e7a286c",
+      "title": "Dhaka SSC 2018 Result Statistics",
+      "category": "result_statistics",
+      "board": "Dhaka",
+      "exam": "SSC",
+      "year": 2018,
+      "bytes": 73757,
+      "sha256": "6d6e7a286cdcd698b832e6609e27f624fe20bc1e3812b5fe1f240a5516409535",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20180506153715169344.pdf",
+      "contentNote": "Five-page official SSC result statistics PDF with tabular board totals and breakdowns."
+    },
+    {
+      "id": "dhaka-ssc-2019-result-statistics-8ce3cf80bf",
+      "title": "Dhaka SSC 2019 Result Statistics",
+      "category": "result_statistics",
+      "board": "Dhaka",
+      "exam": "SSC",
+      "year": 2019,
+      "bytes": 2850555,
+      "sha256": "8ce3cf80bf1618ef39b277f4fac93a771a85ffd054cb645c9b0944c4d8fada09",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20190506172651401825.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "dhaka-ssc-2022-result-statistics-f43bb4ffd7",
+      "title": "Dhaka SSC 2022 Result Statistics",
+      "category": "result_statistics",
+      "board": "Dhaka",
+      "exam": "SSC",
+      "year": 2022,
+      "bytes": 2215174,
+      "sha256": "f43bb4ffd752f3e6d5500eb59931e835658d6a7956f305dd307d5bbe8f4beaed",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20221128140442547319.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "jashore-ssc-2019-result-statistics-414e7bb756",
+      "title": "Jashore SSC 2019 Result Statistics",
+      "category": "result_statistics",
+      "board": "Jashore",
+      "exam": "SSC",
+      "year": 2019,
+      "bytes": 1380193,
+      "sha256": "414e7bb756ded5272290811b52526eed3c041750aacbe76df3f30db1481e600a",
+      "sourceUrl": "https://www.jessoreboard.gov.bd/uploads/notice/05_20190506133741_657.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "jashore-ssc-2020-result-statistics-a8d4699e6b",
+      "title": "Jashore SSC 2020 Result Statistics",
+      "category": "result_statistics",
+      "board": "Jashore",
+      "exam": "SSC",
+      "year": 2020,
+      "bytes": 1783113,
+      "sha256": "a8d4699e6bced6e77687d53a525ba998ff57e51e2508ac1c68b7a543e61e617e",
+      "sourceUrl": "https://www.jessoreboard.gov.bd/uploads/notice/05_20200531110129_496.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "jashore-ssc-2021-result-statistics-0d4d2db6a9",
+      "title": "Jashore SSC 2021 Result Statistics",
+      "category": "result_statistics",
+      "board": "Jashore",
+      "exam": "SSC",
+      "year": 2021,
+      "bytes": 3220777,
+      "sha256": "0d4d2db6a9888adf9d1f3a5f1af9a93a7d0367e9ddcf63ada67da24550d6dfe3",
+      "sourceUrl": "https://www.jessoreboard.gov.bd/uploads/notice/05_20211230163623_338.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "jashore-ssc-2023-result-statistics-7bc195001c",
+      "title": "Jashore SSC 2023 Result Statistics",
+      "category": "result_statistics",
+      "board": "Jashore",
+      "exam": "SSC",
+      "year": 2023,
+      "bytes": 2473142,
+      "sha256": "7bc195001c40fb51dc3e133bec62e37458b094750a238247a7cbf4fc518e94ad",
+      "sourceUrl": "https://www.jessoreboard.gov.bd/uploads/notice/00_20230728183636_666.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "jashore-ssc-2024-result-statistics-4ef84b1b2f",
+      "title": "Jashore SSC 2024 Result Statistics",
+      "category": "result_statistics",
+      "board": "Jashore",
+      "exam": "SSC",
+      "year": 2024,
+      "bytes": 1552746,
+      "sha256": "4ef84b1b2f7582013b1ad9e5f3b73e5ac2d4e0b42db676909d6a437bc56362f9",
+      "sourceUrl": "https://www.jessoreboard.gov.bd/uploads/notice/05_20240512142628_426.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "jashore-ssc-2025-result-statistics-0949d72c41",
+      "title": "Jashore SSC 2025 Result Statistics",
+      "category": "result_statistics",
+      "board": "Jashore",
+      "exam": "SSC",
+      "year": 2025,
+      "bytes": 2412562,
+      "sha256": "0949d72c412a78b6c782e67213ee55c17401607156fd66d03754da2c89be6dd3",
+      "sourceUrl": "https://www.jessoreboard.gov.bd/uploads/notice/05_20250710145334_996.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "madrasah-dakhil-2016-result-statistics-897b4f9959",
+      "title": "Madrasah Dakhil 2016 Result Statistics",
+      "category": "result_statistics",
+      "board": "Madrasah",
+      "exam": "Dakhil",
+      "year": 2016,
+      "bytes": 2758571,
+      "sha256": "897b4f99598b5ab9db95cc5dd26e552ece4f962aa2264394867ee35bcc77599a",
+      "sourceUrl": "https://bmeb.ebmeb.gov.bd/data/20160517112859885233.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "madrasah-dakhil-2018-result-statistics-3df07d89b6",
+      "title": "Madrasah Dakhil 2018 Result Statistics",
+      "category": "result_statistics",
+      "board": "Madrasah",
+      "exam": "Dakhil",
+      "year": 2018,
+      "bytes": 2767804,
+      "sha256": "3df07d89b628683c2c93d50ab46647be12314290822f8e917a3f629f795f8fd7",
+      "sourceUrl": "https://bmeb.ebmeb.gov.bd/data/20180506143228480509.pdf",
+      "contentNote": "Five-page official SSC result statistics PDF with tabular board totals and breakdowns."
+    },
+    {
+      "id": "madrasah-dakhil-2025-result-statistics-a5f1b9147e",
+      "title": "Madrasah Dakhil 2025 Result Statistics",
+      "category": "result_statistics",
+      "board": "Madrasah",
+      "exam": "Dakhil",
+      "year": 2025,
+      "bytes": 195272,
+      "sha256": "a5f1b9147efaf608b43f38ce781734618a38dfe2e0ca3ccc32ceefde11308a6f",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bmeb/2024/12/f1ef7a9d7f464a7b8fd8ac48d5bf0224.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "mymensingh-ssc-2021-result-statistics-7523b09419",
+      "title": "Mymensingh SSC 2021 Result Statistics",
+      "category": "result_statistics",
+      "board": "Mymensingh",
+      "exam": "SSC",
+      "year": 2021,
+      "bytes": 306158,
+      "sha256": "7523b09419d00c55e2632c7598a3e2117edff15e966eb12cfeaf21dc1445bb1c",
+      "sourceUrl": "https://www.mymensingheducationboard.gov.bd/public/notice/post-8c9d674ac293da3a36312604bce90ded.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "mymensingh-ssc-2022-result-statistics-f7e1faa7b8",
+      "title": "Mymensingh SSC 2022 Result Statistics",
+      "category": "result_statistics",
+      "board": "Mymensingh",
+      "exam": "SSC",
+      "year": 2022,
+      "bytes": 686180,
+      "sha256": "f7e1faa7b8c0fd1b0eaf2b876aaa690613b894825cfa57c15b3d9f18a02d8b6a",
+      "sourceUrl": "https://www.mymensingheducationboard.gov.bd/public/notice/post-f8fddd62f049cc9241d8484e24d8cdb3.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "mymensingh-ssc-2023-result-statistics-ec360225c5",
+      "title": "Mymensingh SSC 2023 Result Statistics",
+      "category": "result_statistics",
+      "board": "Mymensingh",
+      "exam": "SSC",
+      "year": 2023,
+      "bytes": 1618631,
+      "sha256": "ec360225c5d856a74baf4a171023499c9e84431f62a34167bdbd4a117568b46b",
+      "sourceUrl": "https://www.mymensingheducationboard.gov.bd/public/notice/post-8e17c843bcee6e602159e5d44eb3972e.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "mymensingh-ssc-2024-result-statistics-2dca536081",
+      "title": "Mymensingh SSC 2024 Result Statistics",
+      "category": "result_statistics",
+      "board": "Mymensingh",
+      "exam": "SSC",
+      "year": 2024,
+      "bytes": 831636,
+      "sha256": "2dca53608163002cc46cec460a0397aa7465c5e97f00c29cc458b75b8593ebe2",
+      "sourceUrl": "https://www.mymensingheducationboard.gov.bd/public/notice/post-a568ebb167e377dad1abcc67ffef281f.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "mymensingh-ssc-2025-result-statistics-d2b29a810c",
+      "title": "Mymensingh SSC 2025 Result Statistics",
+      "category": "result_statistics",
+      "board": "Mymensingh",
+      "exam": "SSC",
+      "year": 2025,
+      "bytes": 4817004,
+      "sha256": "d2b29a810cc4a3f963fe143b8836641f6af8a9c4f885297d201523193ebea751",
+      "sourceUrl": "https://www.mymensingheducationboard.gov.bd/public/notice/notice_1752138624_686f83808d1c2.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "mymensingh-ssc-2026-result-statistics-751bea6928",
+      "title": "Mymensingh SSC 2026 Result Statistics",
+      "category": "result_statistics",
+      "board": "Mymensingh",
+      "exam": "SSC",
+      "year": 2026,
+      "bytes": 742153,
+      "sha256": "751bea6928a5018a11fbc7bc07c5b464f404d01378568d88df548139240b3b69",
+      "sourceUrl": "https://www.mymensingheducationboard.gov.bd/public/notice/notice_1786341996_6a796a6c19cca.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "rajshahi-ssc-2024-result-statistics-2689b598e3",
+      "title": "Rajshahi SSC 2024 Result Statistics",
+      "category": "result_statistics",
+      "board": "Rajshahi",
+      "exam": "SSC",
+      "year": 2024,
+      "bytes": 2189435,
+      "sha256": "2689b598e3c03f2998cbf8ddd6585e63d151b4b2151c9d7e2060773e261c5f0e",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajshahieducationboard/2024/12/459e42e717924a75ab064ca4b685ead4.pdf",
+      "contentNote": "Official aggregate exam result statistics PDF; contains summary tables, not student-level records."
+    },
+    {
+      "id": "rajshahi-ssc-2026-result-statistics-51cabbe587",
+      "title": "Rajshahi SSC 2026 Result Statistics",
+      "category": "result_statistics",
+      "board": "Rajshahi",
+      "exam": "SSC",
+      "year": 2026,
+      "bytes": 19639,
+      "sha256": "51cabbe587047d6e2f87dcfbeecd9d1ce33eb8ee33178f1cd2650bbccec01da3",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-rajshahieducationboard/2026/2/fc6af3c4-8219-42ef-93a0-59c69ecf3daf.pdf",
+      "contentNote": "One-page official SSC 2026 statistics PDF; a compact statistics sheet, not a student result list."
+    },
+    {
+      "id": "cumilla-ssc-2026-rescrutiny-73652de0b5",
+      "title": "Cumilla SSC 2026 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Cumilla",
+      "exam": "SSC",
+      "year": 2026,
+      "bytes": 1622842,
+      "sha256": "73652de0b58506075ecc613a5dad0d6e994f410ed42ae05af244eb2208def6b9",
+      "sourceUrl": "https://web.comillaboard.gov.bd/asset/uploads/notice/1789014282_SSC26_RESCRUTINY_RESULT.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "dhaka-ssc-2017-rescrutiny-bf6e7fd0a0",
+      "title": "Dhaka SSC 2017 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Dhaka",
+      "exam": "SSC",
+      "year": 2017,
+      "bytes": 260345,
+      "sha256": "bf6e7fd0a06f9dab0cf6ce91f938443e157ba4aadd103959aad79a72f8268a22",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20170530175012289378.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "dhaka-ssc-2019-rescrutiny-99c2c1c522",
+      "title": "Dhaka SSC 2019 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Dhaka",
+      "exam": "SSC",
+      "year": 2019,
+      "bytes": 795517,
+      "sha256": "99c2c1c5220e10960c6ff007cdc7fe8d21c1735e90714adabe3e052380d3da1c",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20190601112724717905.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "dhaka-ssc-2023-rescrutiny-b8b2282d29",
+      "title": "Dhaka SSC 2023 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Dhaka",
+      "exam": "SSC",
+      "year": 2023,
+      "bytes": 291449,
+      "sha256": "b8b2282d2911507cc28d72a235f64009f9594e2e27764a6623c407bc02248e22",
+      "sourceUrl": "https://www.dhakaeducationboard.gov.bd/Sresc_result_final_23.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "dhaka-ssc-2024-rescrutiny-9fea70fb60",
+      "title": "Dhaka SSC 2024 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Dhaka",
+      "exam": "SSC",
+      "year": 2024,
+      "bytes": 811175,
+      "sha256": "9fea70fb60c1b417ea53b57d11f0c747d513ba24473d39f066e606abb8be3b2e",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20240611114146522171.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "dhaka-ssc-2026-rescrutiny-adc6545351",
+      "title": "Dhaka SSC 2026 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Dhaka",
+      "exam": "SSC",
+      "year": 2026,
+      "bytes": 4692811,
+      "sha256": "adc65453513cd613e3e0c64c94f69af2f46d0dd9c4f8518f877cec15dd1375bf",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20260910100140396887.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "dinajpur-ssc-2021-rescrutiny-259ffd5f0e",
+      "title": "Dinajpur SSC 2021 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Dinajpur",
+      "exam": "SSC",
+      "year": 2021,
+      "bytes": 246421,
+      "sha256": "259ffd5f0e12dc0a7e4a004937970b9e2a60a7fe1f3aab21fb35c05cb91d167a",
+      "sourceUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dinajpureducationboard/2024/12/bc35d01730a840439fef193c07e85fa3.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "madrasah-dakhil-2016-rescrutiny-f572a2985c",
+      "title": "Madrasah Dakhil 2016 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Madrasah",
+      "exam": "Dakhil",
+      "year": 2016,
+      "bytes": 1256257,
+      "sha256": "f572a2985c1e830f2d05be036f9dbde3ff1c8af3a1858636dca45bb128a10dbe",
+      "sourceUrl": "https://bmeb.ebmeb.gov.bd/data/20160608115648216725.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "madrasah-dakhil-2020-rescrutiny-f2f5bfd248",
+      "title": "Madrasah Dakhil 2020 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Madrasah",
+      "exam": "Dakhil",
+      "year": 2020,
+      "bytes": 48381,
+      "sha256": "f2f5bfd248973561962295ecb96432da6407864cf2c5eeedce5ce368226180d3",
+      "sourceUrl": "https://bmeb.ebmeb.gov.bd/data/20200630120636651784.pdf",
+      "contentNote": "Ten-page Dakhil rescrutiny changed-result list; entries are published result changes, not a general notice."
+    },
+    {
+      "id": "mymensingh-ssc-2023-rescrutiny-list-ed90f0a3fd",
+      "title": "Mymensingh SSC 2023 Rescrutiny List",
+      "category": "rescrutiny_changed_results",
+      "board": "Mymensingh",
+      "exam": "SSC",
+      "year": 2023,
+      "bytes": 2053551,
+      "sha256": "ed90f0a3fdb8c24d3f754dddc79753553fd3b8f682cf7735a35d48c27fa03bfb",
+      "sourceUrl": "https://www.mymensingheducationboard.gov.bd/public/notice/post-af6a18fed7c5f929f79191ea60a77b75.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "mymensingh-ssc-2024-rescrutiny-list-bb54b4b2b0",
+      "title": "Mymensingh SSC 2024 Rescrutiny List",
+      "category": "rescrutiny_changed_results",
+      "board": "Mymensingh",
+      "exam": "SSC",
+      "year": 2024,
+      "bytes": 1869092,
+      "sha256": "bb54b4b2b0ee6c32ce4217c08919a9a71a6b88d17cc00e08372474cbf408e4b3",
+      "sourceUrl": "https://www.mymensingheducationboard.gov.bd/public/notice/post-95a4780c3a9afe40e050d3f60d3d870b.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "mymensingh-ssc-2026-rescrutiny-list-75077adc86",
+      "title": "Mymensingh SSC 2026 Rescrutiny List",
+      "category": "rescrutiny_changed_results",
+      "board": "Mymensingh",
+      "exam": "SSC",
+      "year": 2026,
+      "bytes": 7121889,
+      "sha256": "75077adc86575511c799e96d2bc7861779d6a7cd23d189dd8a4f2ff136ac7c04",
+      "sourceUrl": "https://www.mymensingheducationboard.gov.bd/public/notice/notice_1787126894_6a85646e096e7.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "sylhet-ssc-2024-rescrutiny-8f65ae7f88",
+      "title": "Sylhet SSC 2024 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Sylhet",
+      "exam": "SSC",
+      "year": 2024,
+      "bytes": 4091000,
+      "sha256": "8f65ae7f88b35476c1aa6af8453adca3efdb158623dd451d387acf7809e49d30",
+      "sourceUrl": "https://sylhetboard.gov.bd/public/attachment/2024/6/Scan_11-06-2024_1239.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "sylhet-ssc-2026-rescrutiny-49c85dbb18",
+      "title": "Sylhet SSC 2026 Rescrutiny",
+      "category": "rescrutiny_changed_results",
+      "board": "Sylhet",
+      "exam": "SSC",
+      "year": 2026,
+      "bytes": 944552,
+      "sha256": "49c85dbb18c6cae6797eedbbce3b841744fdb14f2691b5c945a512c65dbed042",
+      "sourceUrl": "https://sylhetboard.gov.bd/public/attachment/2026/9/s26_resc.pdf",
+      "contentNote": "Official rescrutiny changed-result/list PDF; do not treat it as a complete student results dataset."
+    },
+    {
+      "id": "dhaka-ssc-2015-scholarship-talentpool-03f2367f64",
+      "title": "Dhaka SSC 2015 Scholarship Talentpool",
+      "category": "notices_and_other",
+      "board": "Dhaka",
+      "exam": "SSC scholarship",
+      "year": 2015,
+      "bytes": 3505903,
+      "sha256": "03f2367f649d7350b97708e936c82d42ee4846bb41c2641b86258737ba5dad88",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20160615131933306876.pdf",
+      "contentNote": "Official notice or scholarship publication; consult the source PDF for its scope."
+    },
+    {
+      "id": "dhaka-ssc-2017-scholarship-talentpool-2aea9e7042",
+      "title": "Dhaka SSC 2017 Scholarship Talentpool",
+      "category": "notices_and_other",
+      "board": "Dhaka",
+      "exam": "SSC scholarship",
+      "year": 2017,
+      "bytes": 4522588,
+      "sha256": "2aea9e7042fd5333e06bfa04c109aa1f3afb7dbab760730465ab2097c670daf0",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20180115160939319544.pdf",
+      "contentNote": "Official notice or scholarship publication; consult the source PDF for its scope."
+    },
+    {
+      "id": "dhaka-ssc-2021-scholarship-talentpool-4bea5978d9",
+      "title": "Dhaka SSC 2021 Scholarship Talentpool",
+      "category": "notices_and_other",
+      "board": "Dhaka",
+      "exam": "SSC scholarship",
+      "year": 2021,
+      "bytes": 3107719,
+      "sha256": "4bea5978d96aac55506a5fe8ce5a3373a4704f347b411c843ff712bf1f241fe7",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20220216145629692670.pdf",
+      "contentNote": "Official notice or scholarship publication; consult the source PDF for its scope."
+    },
+    {
+      "id": "dhaka-ssc-2023-scholarship-talentpool-028b9eb475",
+      "title": "Dhaka SSC 2023 Scholarship Talentpool",
+      "category": "notices_and_other",
+      "board": "Dhaka",
+      "exam": "SSC scholarship",
+      "year": 2023,
+      "bytes": 3286780,
+      "sha256": "028b9eb475e523468647caaa8c96eb2ba5678f3d917973eea07987c16a8ef584",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20230926170829138241.pdf",
+      "contentNote": "Official notice or scholarship publication; consult the source PDF for its scope."
+    },
+    {
+      "id": "dhaka-ssc-2024-scholarship-talentpool-8b534a59e2",
+      "title": "Dhaka SSC 2024 Scholarship Talentpool",
+      "category": "notices_and_other",
+      "board": "Dhaka",
+      "exam": "SSC scholarship",
+      "year": 2024,
+      "bytes": 3238436,
+      "sha256": "8b534a59e2d20af803cad8e1ef6fd31ee0bf8c6bf2a2d8b227794271f224fb57",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20240812152806758410.pdf",
+      "contentNote": "Official notice or scholarship publication; consult the source PDF for its scope."
+    },
+    {
+      "id": "dhaka-ssc-2025-scholarship-general-narsingdi-32281a616d",
+      "title": "Dhaka SSC 2025 Scholarship General Narsingdi",
+      "category": "notices_and_other",
+      "board": "Dhaka",
+      "exam": "SSC scholarship",
+      "year": 2025,
+      "bytes": 8054531,
+      "sha256": "32281a616de92fa93971fe40c28b37238ea0fd91744a0fe88a180c5df307e739",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20250904122148263089.pdf",
+      "contentNote": "Official notice or scholarship publication; consult the source PDF for its scope."
+    },
+    {
+      "id": "dhaka-ssc-2026-scholarship-talentpool-bdc727b5e7",
+      "title": "Dhaka SSC 2026 Scholarship Talentpool",
+      "category": "notices_and_other",
+      "board": "Dhaka",
+      "exam": "SSC scholarship",
+      "year": 2026,
+      "bytes": 4094739,
+      "sha256": "bdc727b5e7bbf6ad1cd7fb5147b749f4483f6c0a5f5b37133dc39633432cb266",
+      "sourceUrl": "https://dhakaeducationboard.gov.bd/data/20261019151423843055.pdf",
+      "contentNote": "Official notice or scholarship publication; consult the source PDF for its scope."
+    }
+  ]
+}

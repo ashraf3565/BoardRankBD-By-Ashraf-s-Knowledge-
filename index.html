@@ -89,6 +89,7 @@
       <button data-tab="calculator" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">🧮 GPA / CGPA Calc</button>
       <button data-tab="favorites" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">⭐ Favorites <span id="favCountBadge" class="ml-1 text-xs px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700">0</span></button>
       <button data-tab="manager" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">📂 Data Manager</button>
+      <button data-tab="archive" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">📚 Official PDF Archive (2015-2026)</button>
     </div>
   </header>
 
@@ -97,7 +98,7 @@
     <!-- Disclaimer + Last Auto-Update Banner -->
     <div class="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/90 dark:bg-amber-950/30 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
       <div>
-        <strong>⚠️ Unofficial Portal by Ashraf&apos;s Knowledge !!!:</strong> Built from publicly available datasets for analytics &amp; fast lookup. For official marksheets, use
+        <strong>⚠️ Unofficial Portal by Ashraf&apos;s Knowledge !!!:</strong> Current student-level records are fictional demo data until real result sheets are added through <code>inbox/</code>. Aggregate archive PDFs are kept separate. For official marksheets, use
         <a href="https://eboardresults.com" target="_blank" rel="noopener" class="underline font-semibold hover:text-emerald-700 dark:hover:text-emerald-300">eboardresults.com</a>,
         <a href="https://educationboardresults.gov.bd" target="_blank" rel="noopener" class="underline font-semibold hover:text-emerald-700 dark:hover:text-emerald-300">educationboardresults.gov.bd</a>, or
         <a href="https://bteb.gov.bd" target="_blank" rel="noopener" class="underline font-semibold hover:text-emerald-700 dark:hover:text-emerald-300">bteb.gov.bd</a>.
@@ -364,6 +365,22 @@
           <button id="reloadRepoDataBtn" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700">↻ Reload GitHub Repo Data</button>
         </div>
       </div>
+    </section>
+
+    <!-- TAB: OFFICIAL PDF ARCHIVE (aggregate publications only) -->
+    <section id="tab-archive" class="hidden space-y-5">
+      <div class="rounded-2xl border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/30 p-4 text-sm text-sky-950 dark:text-sky-100"><strong>Official PDF archive:</strong> These links open source publications directly. Aggregate statistics and rescrutiny lists are reference documents; they are not student-level result records.</div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Board<select id="archiveBoardFilter" class="mt-1 w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2"><option value="">All boards</option></select></label>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Year<select id="archiveYearFilter" class="mt-1 w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2"><option value="">All years</option></select></label>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Category<select id="archiveCategoryFilter" class="mt-1 w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2"><option value="">All categories</option><option value="result_statistics">Result statistics</option><option value="rescrutiny_changed_results">Rescrutiny changed results</option><option value="historical_statistics">Historical statistics</option><option value="notices_and_other">Notices and others</option></select></label>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Keyword<input id="archiveKeywordFilter" type="search" placeholder="Search title, board, exam..." class="mt-1 w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2" /></label>
+        </div>
+        <div id="archiveSummary" class="text-xs text-slate-500 dark:text-slate-400"></div>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm"><h2 class="text-lg font-extrabold mb-1">Board × Year Coverage</h2><p class="text-xs text-slate-500 mb-3">Badges show whether an official PDF of each type is in this archive. Missing means no matching PDF is currently inventoried.</p><div id="archiveCoverage" class="overflow-x-auto"></div></div>
+      <div id="archiveItems" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
     </section>
 
   </main>
@@ -1025,6 +1042,53 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     }
 
+    // ---------- Official archive (kept separate from student-level records) ----------
+    let archiveManifest = null;
+    const archiveCategoryLabels = {
+      result_statistics: 'Result Stats',
+      rescrutiny_changed_results: 'Rescrutiny',
+      historical_statistics: 'Historical Statistics',
+      notices_and_other: 'Notice / Other'
+    };
+
+    async function loadArchiveManifest() {
+      if (archiveManifest) return archiveManifest;
+      const res = await fetch('./data/archive_manifest.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Archive manifest unavailable');
+      archiveManifest = await res.json();
+      const boards = [...new Set((archiveManifest.items || []).map(item => item.board).filter(Boolean))].sort();
+      boards.forEach(board => $('archiveBoardFilter').add(new Option(board, board)));
+      for (let year = 2026; year >= 2015; year--) $('archiveYearFilter').add(new Option(String(year), String(year)));
+      renderArchive();
+      return archiveManifest;
+    }
+
+    function renderArchive() {
+      if (!archiveManifest) return;
+      const board = $('archiveBoardFilter').value;
+      const year = $('archiveYearFilter').value;
+      const category = $('archiveCategoryFilter').value;
+      const keyword = norm($('archiveKeywordFilter').value);
+      const items = (archiveManifest.items || []).filter(item => {
+        if (board && item.board !== board) return false;
+        if (year && String(item.year || '') !== year) return false;
+        if (category && item.category !== category) return false;
+        return !keyword || norm([item.title, item.board, item.exam, item.year, item.contentNote].join(' ')).includes(keyword);
+      });
+      $('archiveSummary').textContent = `${items.length} of ${archiveManifest.totalDocuments} documents • ${(archiveManifest.totalBytes / (1024 * 1024)).toFixed(1)} MB indexed. PDFs open directly from their official source.`;
+      const years = Array.from({ length: 12 }, (_, i) => 2015 + i);
+      const badge = label => `<span class="inline-flex px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">${label}</span>`;
+      $('archiveCoverage').innerHTML = `<table class="min-w-full text-[11px] text-left"><thead><tr><th class="sticky left-0 bg-white dark:bg-slate-900 p-2">Board</th>${years.map(y => `<th class="p-2">${y}</th>`).join('')}</tr></thead><tbody>${(archiveManifest.coverageMatrix || []).map(row => `<tr class="border-t border-slate-100 dark:border-slate-800"><th class="sticky left-0 bg-white dark:bg-slate-900 p-2 font-semibold">${esc(row.board)}</th>${years.map(y => { const cell = row.years?.[String(y)] || {}; const result = !!cell.result_statistics; const resc = !!cell.rescrutiny_changed_results; return `<td class="p-1.5"><div class="flex flex-col gap-1">${result ? badge('Result Stats') : ''}${resc ? badge('Rescrutiny') : ''}${!result && !resc ? '<span class="text-slate-400">Missing</span>' : ''}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+      $('archiveItems').innerHTML = items.length ? items.map(item => {
+        const url = /^https:\/\//i.test(item.sourceUrl || '') ? item.sourceUrl : '';
+        const link = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex mt-3 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline">Open official PDF ↗</a>` : '<span class="inline-flex mt-3 text-xs text-rose-600">No direct source link recorded</span>';
+        return `<article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm"><div class="flex items-start justify-between gap-3"><h3 class="font-bold text-sm">${esc(item.title)}</h3><span class="shrink-0 px-2 py-1 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800">${esc(archiveCategoryLabels[item.category] || item.category)}</span></div><p class="mt-1 text-xs text-slate-500">${esc(item.board)} • ${esc(item.exam)}${item.year ? ` • ${esc(item.year)}` : ''} • ${(Number(item.bytes || 0) / 1024).toFixed(0)} KB</p><p class="mt-2 text-xs text-slate-600 dark:text-slate-300">${esc(item.contentNote)}</p>${link}</article>`;
+      }).join('') : '<div class="col-span-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">No archive documents match these filters.</div>';
+    }
+
+    ['archiveBoardFilter', 'archiveYearFilter', 'archiveCategoryFilter'].forEach(id => $(id).addEventListener('change', renderArchive));
+    $('archiveKeywordFilter').addEventListener('input', renderArchive);
+
     // ---------- Event Wiring ----------
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1033,7 +1097,8 @@
           b.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
         });
         btn.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap bg-emerald-600 text-white shadow-sm';
-        ['rankings','institutes','calculator','favorites','manager'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== target));
+        ['rankings','institutes','calculator','favorites','manager','archive'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== target));
+        if (target === 'archive') loadArchiveManifest().catch(err => { $('archiveSummary').textContent = `Could not load archive: ${err.message}`; });
       });
     });
 
