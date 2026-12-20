@@ -124,22 +124,14 @@
           </div>
         </div>
 
-        <!-- Step 1: Exam / Batch Quick Selector -->
+        <!-- Step 1: Dynamic Exam / Batch Quick Selector (Auto-populated from loaded database) -->
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Step 1: Select Exam / Batch First</span>
             <span id="activeExamHint" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Active: All Exams</span>
           </div>
-          <div id="examBatchPills" class="flex items-center gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Select Exam Batch">
+          <div id="examBatchPills" class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap pb-1" role="tablist" aria-label="Select Exam Batch">
             <button type="button" data-exam="ALL" class="exam-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm whitespace-nowrap">All Exams</button>
-            <button type="button" data-exam="SSC-26" class="exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap">SSC 26</button>
-            <button type="button" data-exam="SSC-25" class="exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap">SSC 25</button>
-            <button type="button" data-exam="SSC-24" class="exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap">SSC 24</button>
-            <button type="button" data-exam="SSC-23" class="exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap">SSC 23</button>
-            <button type="button" data-exam="HSC-26" class="exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap">HSC 26</button>
-            <button type="button" data-exam="HSC-25" class="exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap">HSC 25</button>
-            <button type="button" data-exam="HSC-24" class="exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap">HSC 24</button>
-            <button type="button" data-exam="DIPLOMA" class="exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap">Diploma (BTEB)</button>
           </div>
         </div>
 
@@ -413,12 +405,15 @@
     ];
 
     // ---------- App State ----------
+    const EXAM_STORAGE_KEY = 'boardrankbd_selected_exam';
+    const BN_DIGITS = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
     const state = {
       datasets: [],
       loadedRecords: [],
       filteredRecords: [],
       mode: 'all',
-      activeExam: localStorage.getItem('boardrankbd_selected_exam') || 'ALL',
+      activeExam: localStorage.getItem(EXAM_STORAGE_KEY) || 'ALL',
+      examBatchLabels: { ALL: 'All Exams' },
       blurSensitive: false,
       pageSize: 40,
       visibleCount: 40,
@@ -438,9 +433,107 @@
     // ---------- Helpers ----------
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    const norm = s => String(s ?? '').toLowerCase().replace(/\b(md|mohammad|mohammed|mohamad|muhammad)\.?/g, 'md').replace(/[.,\-_/]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const norm = s => String(s ?? '')
+      .replace(/[০-৯]/g, d => BN_DIGITS[d])
+      .replace(/[‐‑‒–—]/g, '-')
+      .replace(/[.,\-_/]+/g, ' ')
+      .replace(/\b(md|mohammad|mohammed|mohamad|muhammad)\.?/g, 'md')
+      .replace(/\s+/g, ' ')
+      .toLowerCase()
+      .trim();
     const recordKey = r => `${r.board}|${r.exam}|${r.year}|${r.semester || ''}|${r.roll}`;
     const isTopScore = r => r.status === 'Passed' && Number(r.gpa) >= (r.mode === 'bteb' ? 4.0 : 5.0);
+
+    function getExamBatchMeta(r) {
+      const boardExam = `${r.board || ''} ${r.exam || ''}`;
+      const yr = String(r.year || '').replace(/[০-৯]/g, d => BN_DIGITS[d]).trim();
+      const isDiploma = r.mode === 'bteb' || /bteb|diploma/i.test(boardExam);
+      if (isDiploma) {
+        return {
+          key: yr ? `DIPLOMA::${yr}` : 'DIPLOMA',
+          label: yr ? `Diploma (BTEB) ${yr}` : 'Diploma (BTEB)',
+          year: Number(yr) || 0,
+          sortGroup: 3
+        };
+      }
+      const rawExam = String(r.exam || '').trim();
+      const examUpper = rawExam.toUpperCase();
+      let examLabel = rawExam || 'Other';
+      let sortGroup = 4;
+      if (/\bSSC\b|SECONDARY SCHOOL/i.test(rawExam)) { examLabel = 'SSC'; sortGroup = 1; }
+      else if (/\bHSC\b|HIGHER SECONDARY/i.test(rawExam)) { examLabel = 'HSC'; sortGroup = 2; }
+      else if (/DAKHIL/i.test(rawExam)) { examLabel = 'Dakhil'; sortGroup = 1; }
+      else if (/ALIM/i.test(rawExam)) { examLabel = 'Alim'; sortGroup = 2; }
+      else if (/^[A-Z]{2,6}$/.test(examUpper)) { examLabel = examUpper; }
+      const keyPart = examLabel.toUpperCase().replace(/[^A-Z0-9]+/g, '_') || 'OTHER';
+      return {
+        key: yr ? `${keyPart}::${yr}` : keyPart,
+        label: yr ? `${examLabel} ${yr}` : examLabel,
+        year: Number(yr) || 0,
+        sortGroup
+      };
+    }
+
+    function recordMatchesExam(r, examKey) {
+      if (!examKey || examKey === 'ALL') return true;
+      return getExamBatchMeta(r).key === examKey;
+    }
+
+    function syncExamPills() {
+      const activeLabel = state.examBatchLabels[state.activeExam] || 'All Exams';
+      document.querySelectorAll('.exam-pill').forEach(btn => {
+        const active = btn.dataset.exam === state.activeExam;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'exam-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm whitespace-nowrap transition'
+          : 'exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap transition';
+      });
+      const hint = $('activeExamHint');
+      if (hint) hint.textContent = 'Active: ' + activeLabel;
+      const input = $('omniSearchInput');
+      if (input) input.placeholder = `[${activeLabel}] Roll, Reg No, Name, Board, Institute লিখুন...`;
+    }
+
+    function renderExamBatchPills() {
+      const container = $('examBatchPills');
+      if (!container) return;
+      const pool = state.mode === 'all'
+        ? state.loadedRecords
+        : state.loadedRecords.filter(r => r.mode === state.mode);
+
+      const batchMap = new Map();
+      pool.forEach(r => {
+        const meta = getExamBatchMeta(r);
+        if (!batchMap.has(meta.key)) {
+          batchMap.set(meta.key, { ...meta, count: 0 });
+        }
+        batchMap.get(meta.key).count++;
+      });
+
+      const batches = [...batchMap.values()].sort((a, b) =>
+        (a.sortGroup - b.sortGroup) ||
+        (b.year - a.year) ||
+        a.label.localeCompare(b.label)
+      );
+
+      state.examBatchLabels = { ALL: 'All Exams' };
+      batches.forEach(b => { state.examBatchLabels[b.key] = b.label; });
+
+      if (state.activeExam !== 'ALL' && !batchMap.has(state.activeExam)) {
+        state.activeExam = 'ALL';
+        localStorage.setItem(EXAM_STORAGE_KEY, 'ALL');
+      }
+
+      const items = [
+        { key: 'ALL', label: `All Exams (${pool.length})` },
+        ...batches.map(b => ({ key: b.key, label: `${b.label} (${b.count})` }))
+      ];
+
+      container.innerHTML = items.map(item =>
+        `<button type="button" role="tab" data-exam="${esc(item.key)}" class="exam-pill px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition">${esc(item.label)}</button>`
+      ).join('');
+      syncExamPills();
+    }
 
     function setBadge(text, variant) {
       const el = $('dataSourceBadge');
@@ -507,6 +600,7 @@
         setBadge('Local Demo Fallback', 'demo');
         $('manifestUpdatedText').textContent = 'Tip: Host on GitHub Pages to auto-load data/manifest.json';
         populateFilterDropdowns();
+        renderExamBatchPills();
         applyFilters();
       }
     }
@@ -533,6 +627,7 @@
         setBadge(hasReal ? 'Live Repo Data' : 'Demo Preview (Drop real files in inbox/)', hasReal ? 'live' : 'demo');
       }
       populateFilterDropdowns();
+      renderExamBatchPills();
       applyFilters();
     }
 
@@ -587,18 +682,7 @@
 
       let out = state.loadedRecords.filter(r => {
         if (state.mode !== 'all' && r.mode !== state.mode) return false;
-        if (state.activeExam && state.activeExam !== 'ALL') {
-          const examText = norm([r.exam, r.board, r.semester, r.year].join(' '));
-          if (state.activeExam === 'DIPLOMA') {
-            if (r.mode !== 'bteb' && !examText.includes('bteb') && !examText.includes('diploma')) return false;
-          } else {
-            const [kind, shortYear] = state.activeExam.split('-');
-            const kindMatch = kind === 'SSC'
-              ? (examText.includes('ssc') || examText.includes('secondary'))
-              : (examText.includes('hsc') || examText.includes('higher secondary') || examText.includes('alim'));
-            if (!kindMatch || !examText.includes('20' + shortYear)) return false;
-          }
-        }
+        if (!recordMatchesExam(r, state.activeExam)) return false;
         if (fBoard && r.board !== fBoard) return false;
         if (fExam && r.exam !== fExam) return false;
         if (fGroup && r.group !== fGroup) return false;
@@ -920,6 +1004,7 @@
           state.isCustomUpload = true;
           setBadge(`Local Upload (${recs.length})`, 'custom');
           populateFilterDropdowns();
+          renderExamBatchPills();
           applyFilters();
           status.textContent = `✅ Loaded ${recs.length} records from ${file.name}. Switch to Rankings & Search to explore!`;
           status.className = 'text-xs font-semibold rounded-lg px-3 py-2 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300';
@@ -959,6 +1044,7 @@
           b.className = 'mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300';
         });
         btn.className = 'mode-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white';
+        renderExamBatchPills();
         applyFilters();
       });
     });
@@ -976,15 +1062,10 @@
       ['filterBoard','filterExam','filterGroup','filterStatus','filterFather','filterMother','filterInstitute'].forEach(id => $(id).value = '');
       $('sortSelect').value = 'rank';
       state.activeExam = 'ALL';
-      localStorage.setItem('boardrankbd_selected_exam', 'ALL');
-      document.querySelectorAll('.exam-pill').forEach(btn => {
-        const active = btn.dataset.exam === 'ALL';
-        btn.className = active
-          ? 'exam-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm whitespace-nowrap'
-          : 'exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap';
-      });
-      const hint = $('activeExamHint');
-      if (hint) hint.textContent = 'Active: All Exams';
+      localStorage.setItem(EXAM_STORAGE_KEY, 'ALL');
+      syncExamPills();
+      const sBox = $('realtimeSuggestions');
+      if (sBox) { sBox.classList.add('hidden'); sBox.innerHTML = ''; }
       applyFilters();
     });
     $('loadMoreBtn').addEventListener('click', () => { state.visibleCount += state.pageSize; renderTable(); });
@@ -1086,175 +1167,123 @@
 
     $('reloadRepoDataBtn').addEventListener('click', () => loadRepoData());
 
-    // ---------- Boot ----------
-    $('footerYear').textContent = new Date().getFullYear();
-    applyTheme(localStorage.getItem('boardrankbd_dark') === '1');
-    initCalculators();
-    renderFavorites();
-    loadRepoData();
-  </script>
-</body>
-</html>
+    // ---------- Dynamic Exam / Batch Pills & Realtime Suggestions ----------
+    let activeSuggestionIdx = -1;
+    let currentSuggestions = [];
+    let suggestionDebounce = null;
 
-<script>
-(function() {
-  const EXAM_STORAGE_KEY = 'boardrankbd_selected_exam';
-  const bnDigits = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
-  let selectedExam = localStorage.getItem(EXAM_STORAGE_KEY) || 'ALL';
-  if (!['ALL','SSC-26','SSC-25','SSC-24','SSC-23','HSC-26','HSC-25','HSC-24','DIPLOMA'].includes(selectedExam)) selectedExam = 'ALL';
-  state.activeExam = selectedExam;
-  let activeSuggestionIdx = -1;
-  let currentSuggestions = [];
-  let debounceTimer = null;
-
-  function norm(v) {
-    return String(v || '')
-      .replace(/[০-৯]/g, d => bnDigits[d])
-      .replace(/[‐‑‒–—]/g, '-')
-      .replace(/[.,\-_/]+/g, ' ')
-      .replace(/\b(md|mohammad|mohammed|mohamad|muhammad)\.?/g, 'md')
-      .replace(/\s+/g, ' ')
-      .toLowerCase()
-      .trim();
-  }
-
-  function recordMatchesExam(r, exam) {
-    if (!exam || exam === 'ALL') return true;
-    const text = norm([r.exam, r.board, r.datasetTitle, r.semester, r.regulation, r.year].join(' '));
-    if (exam === 'DIPLOMA') return r.mode === 'bteb' || text.includes('bteb') || text.includes('diploma');
-    const [kind, yr] = exam.split('-');
-    const hasKind = kind === 'SSC' ? (text.includes('ssc') || text.includes('dac')) : (text.includes('hsc') || text.includes('alim'));
-    const hasYear = !yr || text.includes('20' + yr) || text.includes(yr);
-    return hasKind && hasYear;
-  }
-
-  function syncExamPills() {
-    document.querySelectorAll('.exam-pill').forEach(btn => {
-      const active = btn.dataset.exam === selectedExam;
-      btn.className = active
-        ? 'exam-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm whitespace-nowrap'
-        : 'exam-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-700 whitespace-nowrap';
-    });
-    const hint = document.getElementById('activeExamHint');
-    if (hint) hint.textContent = 'Active: ' + (selectedExam === 'ALL' ? 'All Exams' : selectedExam.replace('-', ' '));
-    const input = document.getElementById('omniSearchInput');
-    if (input) {
-      const label = selectedExam === 'ALL' ? 'All Exams' : selectedExam.replace('-', ' ');
-      input.placeholder = '[' + label + '] Roll, Reg No, Name, Board, Institute লিখুন...';
+    function scoreSuggestion(r, q) {
+      const roll = norm(r.roll);
+      const reg = norm(r.regNo || r.reg);
+      const name = norm(r.name);
+      const father = norm(r.fatherName);
+      const mother = norm(r.motherName);
+      const board = norm(r.board);
+      const inst = norm(r.institute);
+      const eiin = norm(r.eiin);
+      const fields = [roll, reg, name, father, mother, board, inst, eiin];
+      if (roll === q) return 100;
+      if (roll.startsWith(q)) return 85;
+      if (reg.startsWith(q)) return 75;
+      if (name.startsWith(q)) return 65;
+      if (fields.some(v => v.includes(q))) return 40;
+      return 0;
     }
-  }
 
-  function getPool() {
-    return Array.isArray(state.loadedRecords) ? state.loadedRecords : [];
-  }
+    function renderSuggestions() {
+      const box = $('realtimeSuggestions');
+      const input = $('omniSearchInput');
+      if (!box || !input) return;
+      const q = norm(input.value);
+      if (!q) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        currentSuggestions = [];
+        return;
+      }
 
-  function scoreItem(r, q) {
-    const roll = norm(r.roll);
-    const reg = norm(r.regNo || r.reg);
-    const name = norm(r.name);
-    const father = norm(r.fatherName);
-    const mother = norm(r.motherName);
-    const board = norm(r.board);
-    const inst = norm(r.institute);
-    const eiin = norm(r.eiin);
-    const fields = [roll, reg, name, father, mother, board, inst, eiin];
-    if (roll === q) return 100;
-    if (roll.startsWith(q)) return 85;
-    if (reg.startsWith(q)) return 75;
-    if (name.startsWith(q)) return 65;
-    if (fields.some(v => v.includes(q))) return 40;
-    return 0;
-  }
+      const pool = state.mode === 'all'
+        ? state.loadedRecords
+        : state.loadedRecords.filter(r => r.mode === state.mode);
+      const scoped = pool.filter(r => recordMatchesExam(r, state.activeExam));
 
-  function renderSuggestions() {
-    const box = document.getElementById('realtimeSuggestions');
-    const input = document.getElementById('omniSearchInput');
-    if (!box || !input) return;
-    const q = norm(input.value);
-    if (!q) { box.classList.add('hidden'); box.innerHTML = ''; currentSuggestions = []; return; }
+      currentSuggestions = scoped
+        .map(r => ({ r, s: scoreSuggestion(r, q) }))
+        .filter(x => x.s > 0)
+        .sort((a, b) => (b.s - a.s) || (Number(b.r.gpa || 0) - Number(a.r.gpa || 0)))
+        .slice(0, 7)
+        .map(x => x.r);
 
-    const pool = getPool();
-    const scoped = pool.filter(r => recordMatchesExam(r, selectedExam));
-    currentSuggestions = scoped
-      .map(r => ({ r, s: scoreItem(r, q) }))
-      .filter(x => x.s > 0)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, 7)
-      .map(x => x.r);
+      activeSuggestionIdx = -1;
+      if (!currentSuggestions.length) {
+        const activeLabel = state.examBatchLabels[state.activeExam] || 'Selected Exam';
+        const otherMatches = state.activeExam === 'ALL' ? [] : pool.filter(r => scoreSuggestion(r, q) > 0);
+        const switchBtn = otherMatches.length
+          ? `<button type="button" id="switchExamSuggestionBtn" class="mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">Switch to All Exams (${otherMatches.length} matches)</button>`
+          : '';
+        box.innerHTML = `<div class="p-3 text-xs text-slate-500 dark:text-slate-400">${esc(activeLabel)}-এ কোনো ম্যাচ পাওয়া যায়নি। ${switchBtn}</div>`;
+        box.classList.remove('hidden');
+        const sb = $('switchExamSuggestionBtn');
+        if (sb) {
+          sb.onclick = () => {
+            state.activeExam = 'ALL';
+            localStorage.setItem(EXAM_STORAGE_KEY, 'ALL');
+            syncExamPills();
+            applyFilters();
+            renderSuggestions();
+          };
+        }
+        return;
+      }
 
-    activeSuggestionIdx = -1;
-    if (!currentSuggestions.length) {
-      const otherMatches = selectedExam === 'ALL' ? [] : pool.filter(r => scoreItem(r, q) > 0);
-      const switchBtn = otherMatches.length
-        ? `<button type="button" id="switchExamSuggestionBtn" class="mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white">Switch to All Exams (${otherMatches.length} matches)</button>`
-        : '';
-      box.innerHTML = `<div class="p-3 text-xs text-slate-500 dark:text-slate-400">${selectedExam}-এ কোনো ম্যাচ পাওয়া যায়নি। ${switchBtn}</div>`;
+      box.innerHTML = currentSuggestions.map((r, i) => {
+        const scoreDisplay = r.status === 'Passed'
+          ? Number(r.gpa || r.cgpa || 0).toFixed(2)
+          : (r.status === 'Referred' ? `${(r.referredSubjects || []).length} Ref` : (r.status || '0.00'));
+        return `
+          <button type="button" data-idx="${i}" class="suggestion-row w-full text-left px-3.5 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center justify-between gap-2 transition">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Roll ${esc(r.roll || '')} — ${esc(r.name || 'Student')}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${esc(r.exam || '')} ${esc(r.year || '')} • ${esc(r.board || '')} • ${esc(r.institute || '')}</div>
+            </div>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 shrink-0">${esc(scoreDisplay)}</span>
+          </button>`;
+      }).join('');
       box.classList.remove('hidden');
-      const sb = document.getElementById('switchExamSuggestionBtn');
-      if (sb) sb.onclick = () => {
-        selectedExam = 'ALL';
-        state.activeExam = 'ALL';
-        localStorage.setItem(EXAM_STORAGE_KEY, 'ALL');
+
+      box.querySelectorAll('.suggestion-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = currentSuggestions[Number(btn.dataset.idx)];
+          if (chosen) {
+            input.value = chosen.roll || chosen.name || '';
+            box.classList.add('hidden');
+            applyFilters();
+            openModal(chosen);
+          }
+        });
+      });
+    }
+
+    const examPillsContainer = $('examBatchPills');
+    if (examPillsContainer) {
+      examPillsContainer.addEventListener('click', e => {
+        const btn = e.target.closest('.exam-pill');
+        if (!btn) return;
+        state.activeExam = btn.dataset.exam || 'ALL';
+        localStorage.setItem(EXAM_STORAGE_KEY, state.activeExam);
+        if ($('filterExam') && $('filterExam').value) $('filterExam').value = '';
         syncExamPills();
         applyFilters();
-        renderSuggestions();
-      };
-      return;
+        if ($('omniSearchInput').value.trim()) renderSuggestions();
+      });
     }
 
-    box.innerHTML = currentSuggestions.map((r, i) => `
-      <button type="button" data-idx="${i}" class="suggestion-row w-full text-left px-3.5 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Roll ${r.roll || ''} — ${r.name || 'Student'}</div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${r.exam || ''} • ${r.board || ''} • ${r.institute || ''}</div>
-        </div>
-        <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 shrink-0">${r.gpa || r.cgpa || r.status || ''}</span>
-      </button>
-    `).join('');
-    box.classList.remove('hidden');
-
-    box.querySelectorAll('.suggestion-row').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const chosen = currentSuggestions[Number(btn.dataset.idx)];
-        if (chosen) {
-          input.value = chosen.roll || chosen.name || '';
-          box.classList.add('hidden');
-          if (typeof openMarksheet === 'function') openMarksheet(chosen);
-          else input.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-      });
+    $('omniSearchInput').addEventListener('input', () => {
+      clearTimeout(suggestionDebounce);
+      suggestionDebounce = setTimeout(renderSuggestions, 150);
     });
-  }
-
-  document.querySelectorAll('.exam-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      selectedExam = btn.dataset.exam;
-      state.activeExam = selectedExam;
-      localStorage.setItem(EXAM_STORAGE_KEY, selectedExam);
-      syncExamPills();
-      const input = document.getElementById('omniSearchInput');
-      const filterExam = document.getElementById('filterExam');
-      if (filterExam) {
-        if (selectedExam === 'ALL') filterExam.value = '';
-        else if (selectedExam === 'DIPLOMA') filterExam.value = 'Diploma in Engineering';
-        else if (selectedExam.startsWith('SSC')) filterExam.value = 'SSC';
-        else if (selectedExam.startsWith('HSC')) filterExam.value = 'HSC';
-        filterExam.dispatchEvent(new Event('change', { bubbles: true }));
-      } else {
-        applyFilters();
-      }
-      if (input && input.value.trim()) renderSuggestions();
-    });
-  });
-
-  const searchInput = document.getElementById('omniSearchInput');
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(renderSuggestions, 150);
-    });
-    searchInput.addEventListener('keydown', e => {
-      const box = document.getElementById('realtimeSuggestions');
+    $('omniSearchInput').addEventListener('keydown', e => {
+      const box = $('realtimeSuggestions');
       if (!box) return;
       if (e.key === 'Escape') {
         box.classList.add('hidden');
@@ -1274,20 +1303,27 @@
         e.preventDefault();
         rows[activeSuggestionIdx].click();
         return;
-      } else if (e.key === 'Escape') {
-        box.classList.add('hidden');
+      } else {
         return;
       }
-      rows.forEach((r, idx) => r.classList.toggle('bg-emerald-50', idx === activeSuggestionIdx));
+      rows.forEach((row, idx) => {
+        row.classList.toggle('bg-emerald-50', idx === activeSuggestionIdx);
+        row.classList.toggle('dark:bg-slate-800', idx === activeSuggestionIdx);
+      });
     });
-  }
 
-  document.addEventListener('click', e => {
-    const box = document.getElementById('realtimeSuggestions');
-    const inp = document.getElementById('omniSearchInput');
-    if (box && inp && !box.contains(e.target) && e.target !== inp) box.classList.add('hidden');
-  });
+    document.addEventListener('click', e => {
+      const box = $('realtimeSuggestions');
+      const inp = $('omniSearchInput');
+      if (box && inp && !box.contains(e.target) && e.target !== inp) box.classList.add('hidden');
+    });
 
-  syncExamPills();
-})();
-</script>
+    // ---------- Boot ----------
+    $('footerYear').textContent = new Date().getFullYear();
+    applyTheme(localStorage.getItem('boardrankbd_dark') === '1');
+    initCalculators();
+    renderFavorites();
+    loadRepoData();
+  </script>
+</body>
+</html>
